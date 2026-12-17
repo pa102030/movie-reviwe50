@@ -1,99 +1,239 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="dark">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#090b10">
-<meta name="description" content="Movie details, ratings, cast and streaming player."><title>Movie Details | MOVIES WORLD</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<style>
-:root{color-scheme:dark;--bg:#090b10;--panel:#12161e;--panel2:#191f29;--text:#f5f6f8;--muted:#a3aab6;--line:rgba(255,255,255,.1);--accent:#6ee7c8;--radius:16px}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;line-height:1.6}a{color:inherit;text-decoration:none}button{font:inherit}
-.site-header{height:68px;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(18px,5vw,76px);background:rgba(8,10,14,.92);border-bottom:1px solid var(--line);position:relative;z-index:5}
-.logo{font-size:20px;font-weight:900;letter-spacing:-.8px}.logo b{color:var(--accent)}.nav{display:flex;gap:26px;color:#c4cad3;font-size:13px;font-weight:600}.nav a:hover{color:var(--accent)}.header-link{font-size:13px;color:#dce1e8;border:1px solid var(--line);border-radius:9px;padding:8px 13px}
-main{min-height:70vh}.hero{position:relative;min-height:430px;padding:62px clamp(18px,7vw,110px) 44px;isolation:isolate;overflow:hidden}.hero-backdrop{position:absolute;inset:0;background-position:center 28%;background-size:cover;z-index:-2;opacity:.42;filter:saturate(.8)}
-.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#090b10 3%,rgba(9,11,16,.9) 35%,rgba(9,11,16,.45) 100%),linear-gradient(0deg,#090b10 0%,transparent 60%);z-index:-1}
-.title-layout{max-width:1160px;margin:auto;display:grid;grid-template-columns:230px minmax(0,1fr);gap:38px;align-items:center}.poster{width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:13px;box-shadow:0 24px 65px #0009;background:#1a2029}
-.eyebrow{color:var(--accent);font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase}h1{font-size:clamp(32px,5vw,58px);line-height:1.05;letter-spacing:-2px;margin:10px 0 15px}
-.meta{display:flex;flex-wrap:wrap;gap:9px 17px;color:#d0d5dd;font-size:13px;margin-bottom:17px}.rating{display:inline-flex;align-items:center;gap:7px;background:#202631;border:1px solid var(--line);padding:6px 10px;border-radius:8px;font-weight:800}.rating strong{color:#f5c451}
-.genres{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}.genre{border:1px solid #ffffff25;background:#ffffff0b;border-radius:20px;padding:5px 11px;font-size:11px;color:#e3e6eb}
-.overview{max-width:700px;color:#c5cbd4;font-size:14px;line-height:1.85;margin:18px 0 22px}.actions{display:flex;gap:10px;flex-wrap:wrap}.btn{border:0;border-radius:9px;padding:12px 20px;font-weight:800;font-size:13px;cursor:pointer;transition:.2s}.btn-primary{background:var(--accent);color:#06251d}.btn-primary:hover{transform:translateY(-2px);filter:brightness(1.06)}.btn-secondary{background:#ffffff12;border:1px solid #ffffff24;color:white}
-.content{max-width:1160px;margin:0 auto;padding:12px clamp(18px,4vw,42px) 70px}.section-heading{display:flex;justify-content:space-between;align-items:end;gap:15px;margin:20px 0 16px}.section-heading h2{font-size:21px;letter-spacing:-.6px;margin:0}.section-heading p{font-size:12px;color:var(--muted);margin:0}
-.player-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:clamp(12px,2vw,22px);box-shadow:0 20px 55px #0003}.player-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:13px}.player-top strong{font-size:14px}.player-top span{font-size:11px;color:var(--muted)}.player-close{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:7px;padding:7px 11px;font:inherit;font-size:11px;font-weight:700;cursor:pointer}.player-close:hover{border-color:var(--accent);color:var(--accent)}
-.player-frame{position:relative;width:100%;aspect-ratio:16/9;background:#000;border-radius:11px;overflow:hidden;display:grid;place-items:center}.player-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}
-.player-placeholder{text-align:center;padding:25px;color:#aeb6c2}.play-icon{width:62px;height:62px;border-radius:50%;background:var(--accent);color:#05251e;display:grid;place-items:center;font-size:24px;margin:0 auto 14px;cursor:pointer;border:0}.player-placeholder p{font-size:13px;margin:0}.player-status{min-height:20px;color:var(--muted);font-size:11px;margin-top:10px}
-.details-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:16px;margin-top:20px}.info-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:20px}.info-card h3{font-size:14px;margin:0 0 13px}.cast-list{display:flex;flex-wrap:wrap;gap:8px}.cast-chip{padding:7px 10px;background:var(--panel2);border-radius:8px;font-size:11px;color:#d4d9e0}.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.fact small{display:block;color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:1px}.fact strong{font-size:12px}
-.state{max-width:1160px;margin:24px auto;padding:20px;color:var(--muted);font-size:13px}.site-footer{border-top:1px solid var(--line);padding:25px clamp(18px,5vw,76px);color:#7f8794;font-size:11px;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}[hidden]{display:none!important}
-@media(max-width:760px){.nav{display:none}.hero{padding-top:35px;min-height:0}.title-layout{grid-template-columns:118px minmax(0,1fr);gap:19px;align-items:start}.poster{border-radius:9px}h1{font-size:29px;letter-spacing:-1px}.overview{font-size:12px;line-height:1.7}.meta{font-size:11px;gap:7px 11px}.btn{padding:10px 13px;font-size:11px}.details-grid{grid-template-columns:1fr}.section-heading p{display:none}}
-@media(max-width:420px){.title-layout{grid-template-columns:92px minmax(0,1fr);gap:14px}h1{font-size:24px}.eyebrow{font-size:9px}.overview{grid-column:1/-1}.actions{grid-column:1/-1}.hero{padding-left:14px;padding-right:14px}.content{padding-left:12px;padding-right:12px}}
-</style>
+  <title>Movie Details | MOVIES WORLD</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="canonical" href="https://themoviesworld.com/movie.html">
+  <meta name="theme-color" content="#0a0d12">
+  <meta name="robots" content="noindex, follow">
+  <meta name="description" content="Movie rating, editorial review, trailer and where to watch legally.">
+  <meta property="og:site_name" content="MOVIES WORLD">
+  <meta property="og:title" content="Movie Details | MOVIES WORLD">
+  <meta property="og:description" content="Movie rating, editorial review, trailer and where to watch legally.">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Movie Details | MOVIES WORLD">
+  <meta name="twitter:description" content="Movie rating, editorial review, trailer and where to watch legally.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+
+  <style>
+    .goog-te-banner-frame.skiptranslate, 
+    .goog-te-gadget-icon,
+    .skiptranslate iframe {
+      display: none !important;
+    }
+    body {
+      top: 0px !important;
+      position: static !important;
+    }
+
+    .lang-selector-wrap select {
+      background: rgba(15, 20, 25, 0.85) !important;
+      backdrop-filter: blur(12px) !important;
+      -webkit-backdrop-filter: blur(12px) !important;
+      color: #ffffff !important;
+      border: 1px solid rgba(255, 255, 255, 0.15) !important;
+      padding: 6px 12px !important;
+      border-radius: 20px !important;
+      font-family: inherit !important;
+      font-size: 13px !important;
+      font-weight: 500 !important;
+      cursor: pointer !important;
+      outline: none !important;
+      transition: all 0.2s ease !important;
+    }
+    .lang-selector-wrap select:hover {
+      border-color: #e50914 !important;
+    }
+    .lang-selector-wrap select option {
+      background-color: #0f1419 !important;
+      color: #ffffff !important;
+      padding: 10px !important;
+    }
+  </style>
 </head>
 <body>
-<header class="site-header"><a class="logo" href="index.html">MOVIES<b>WORLD</b></a><nav class="nav" aria-label="Main navigation"><a href="index.html">Home</a><a href="movies.html">Movies</a><a href="reviews.html">Reviews</a><a href="genres.html">Genres</a></nav><a class="header-link" href="watchlist.html">Watchlist</a></header>
-<main id="main">
-<div id="loading" class="state">Loading movie details…</div><div id="error" class="state" hidden></div>
-<div id="movie-page" hidden>
-<section class="hero"><div class="hero-backdrop" id="backdrop"></div><div class="title-layout"><img class="poster" id="poster" alt="Movie poster"><div class="title-copy"><div class="eyebrow">MOVIE DETAILS</div><h1 id="title"></h1><div class="meta" id="meta"></div><div class="rating"><strong id="rating"></strong><span>TMDB rating</span></div><div class="genres" id="genres"></div><p class="overview" id="overview"></p><div class="actions"><button class="btn btn-primary" id="watch-button" type="button">▶ Watch Now</button><a class="btn btn-secondary" id="trailer-button" href="#" target="_blank" rel="noopener noreferrer" hidden>Watch trailer</a></div></div></div></section>
-<section class="content"><div class="section-heading"><div><h2>Watch movie</h2><p>Embedded player · 16:9 cinematic view</p></div></div>
-<div class="player-card" id="watch"><div class="player-top"><strong id="player-title">Movie Player</strong><button class="player-close" id="close-player" type="button" hidden>Close player ×</button></div><div class="player-frame" id="player-frame"><div class="player-placeholder" id="player-placeholder"><div class="play-icon" aria-hidden="true">▶</div><p>Press Watch Now above to load the movie player.</p></div></div><div class="player-status" id="player-status" aria-live="polite">Player is ready.</div></div>
-<div class="details-grid"><section class="info-card"><h3>Cast</h3><div class="cast-list" id="cast"><span class="cast-chip">Cast information unavailable.</span></div></section><section class="info-card"><h3>Movie information</h3><div class="facts" id="facts"></div></section></div></section>
-</div></main>
-<footer class="site-footer"><span>© 2026 MOVIES WORLD</span><span>Movie metadata provided by TMDB. This product uses the TMDB API but is not endorsed or certified by TMDB.</span></footer>
-<script>
-(() => {
-"use strict";
-const $ = id => document.getElementById(id), params = new URLSearchParams(location.search), movieId = params.get("id");
-const API_BASE="/3", IMAGE_BASE="https://image.tmdb.org/t/p/";
-const STREAM_SOURCE={name:"Main Source",movieUrl:"https://bingeapi.st/embed/movie/{tmdbId}?color=6EE7C8&bg=07080A"};
-const esc=value=>String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-async function tmdb(path){const response=await fetch(API_BASE+path,{headers:{Accept:"application/json"}});if(!response.ok)throw new Error("TMDB request failed ("+response.status+").");return response.json();}
-function buildStreamUrl(id){const template=STREAM_SOURCE.movieUrl;if(typeof template!=="string"||!template.trim())return "";const url=template.trim().replace(/\{(TMDB_ID|tmdbId|id)\}/g,()=>encodeURIComponent(String(id)));try{const parsed=new URL(url);return parsed.protocol==="https:"?parsed.href:"";}catch{return "";}}
-function clearStreamPlayer(){
- const container=$("player-frame"),placeholder=$("player-placeholder"),closeButton=$("close-player");
- const frame=$("stream-iframe");
- if(frame)frame.src="about:blank";
- container.replaceChildren(placeholder);
- placeholder.hidden=false;
- closeButton.hidden=true;
- $("player-status").textContent="Player is ready. Press Watch Now to start playback.";
-}
-function loadStreamPlayer(movie){
- const movieId=Number(movie.id);
- if(!Number.isSafeInteger(movieId)||movieId<=0){$("player-status").textContent="This movie has an invalid TMDB ID.";return;}
- const container=$("player-frame"),url=buildStreamUrl(movieId);
- if(!url){$("player-status").textContent="The BingeAPI embed URL could not be created for this movie.";return;}
- const oldFrame=$("stream-iframe");
- if(oldFrame)oldFrame.src="about:blank";
- $("player-status").textContent="Loading "+(movie.title||"movie")+"…";
- $("player-title").textContent=(movie.title||"Movie")+" · Movie Player";
- const frame=document.createElement("iframe");
- frame.id="stream-iframe";
- frame.title=(movie.title||"Movie")+" video player";
- frame.src=url;
- frame.allow="autoplay; encrypted-media; fullscreen; picture-in-picture";
- frame.allowFullscreen=true;
- frame.referrerPolicy="strict-origin-when-cross-origin";
- frame.loading="eager";
- frame.setAttribute("scrolling","no");
- frame.addEventListener("load",()=>{if(container.contains(frame))$("player-status").textContent="Player loaded. Use the BingeAPI controls to play the movie.";});
- frame.addEventListener("error",()=>{if(container.contains(frame))$("player-status").textContent="The player could not be loaded. The provider may be unavailable.";});
- container.replaceChildren(frame);
- $("close-player").hidden=false;
-}
-function renderMovie(movie,credits,videos){
- const title=movie.title||movie.original_title||"Untitled",year=(movie.release_date||"").slice(0,4)||"—";document.title=title+" ("+year+") | MOVIES WORLD";
- $("title").textContent=title;$("player-title").textContent=title+" · Movie Player";$("poster").src=movie.poster_path?IMAGE_BASE+"w500"+movie.poster_path:"";$("poster").alt=title+" poster";
- $("backdrop").style.backgroundImage=movie.backdrop_path?'url("'+IMAGE_BASE+"w1280"+movie.backdrop_path+'")':"none";$("rating").textContent=Number(movie.vote_average||0).toFixed(1)+" / 10";
- $("meta").innerHTML=[year,movie.runtime?movie.runtime+" min":"",movie.original_language?movie.original_language.toUpperCase():"",movie.adult?"18+":"All audiences"].filter(Boolean).map(esc).join("<span>•</span>");
- $("genres").innerHTML=(movie.genres||[]).map(g=>'<span class="genre">'+esc(g.name)+"</span>").join("");$("overview").textContent=movie.overview||"No overview is available for this title.";
- const trailer=(videos.results||[]).find(v=>v.site==="YouTube"&&v.type==="Trailer"&&v.key);if(trailer){$("trailer-button").href="https://www.youtube.com/watch?v="+encodeURIComponent(trailer.key);$("trailer-button").hidden=false;}
- const cast=(credits.cast||[]).slice(0,12);$("cast").innerHTML=cast.length?cast.map(p=>'<span class="cast-chip">'+esc(p.name)+(p.character?" · "+esc(p.character):"")+"</span>").join(""):'<span class="cast-chip">Cast information unavailable.</span>';
- const director=(credits.crew||[]).find(p=>p.job==="Director");const facts=[["Release date",movie.release_date||"—"],["Runtime",movie.runtime?movie.runtime+" minutes":"—"],["Original title",movie.original_title||title],["Director",director?.name||"—"],["Status",movie.status||"—"],["Language",(movie.original_language||"—").toUpperCase()]];
- $("facts").innerHTML=facts.map(([k,v])=>'<div class="fact"><small>'+esc(k)+"</small><strong>"+esc(v)+"</strong></div>").join("");
- $("watch-button").addEventListener("click",()=>{ $("watch").scrollIntoView({behavior:"smooth",block:"start"});loadStreamPlayer(movie);});$("close-player").addEventListener("click",clearStreamPlayer);
- $("movie-page").hidden=false;$("loading").hidden=true;
-}
-async function init(){if(!movieId||!/^\d+$/.test(movieId))throw new Error("A valid movie ID is missing. Open this page as movie.html?id=TMDB_ID.");const [movie,credits,videos]=await Promise.all([tmdb("/movie/"+movieId),tmdb("/movie/"+movieId+"/credits"),tmdb("/movie/"+movieId+"/videos")]);renderMovie(movie,credits,videos);}
-init().catch(error=>{$("loading").hidden=true;$("error").hidden=false;$("error").textContent=error.message+" Make sure the Cloudflare TMDB Worker is deployed and its /3 routes are available.";});
-})();
-</script>
-</body></html>
+
+  <a href="#main" class="skip-link">Skip to content</a>
+  <div class="loader" aria-hidden="true"><div><div class="loader-reel"><i class="fa-solid fa-clapperboard"></i></div><p>MOVIES WORLD</p></div></div>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="logo" aria-label="MOVIES WORLD home">
+        <span class="logo-mark"><i class="fa-solid fa-clapperboard"></i></span>
+        MOVIES<b>WORLD</b>
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="movies.html">Movies</a>
+        <a href="reviews.html">Reviews</a>
+        <a href="genres.html">Genres</a>
+        <a href="movies.html?sort=rating">Top Rated</a>
+        <a href="movies.html?sort=newest">Latest</a>
+        <a href="watchlist.html">Watchlist</a>
+      </nav>
+      <div class="header-actions">
+        <div class="lang-selector-wrap">
+            <select id="custom-translate-select" aria-label="Select Language" onchange="changeLanguage(this.value)">
+                <option value="en">English</option>
+                <option value="si">සිංහල</option>
+                <option value="ta">தமிழ்</option>
+                <option value="hi">हिन्दी</option>
+                <option value="es">Español</option>
+                <option value="fr">Français</option>
+                <option value="de">Deutsch</option>
+                <option value="zh-CN">中文</option>
+                <option value="ja">日本語</option>
+                <option value="ar">العربية</option>
+            </select>
+        </div>
+        <button class="icon-btn" data-open-search aria-label="Search movies"><i class="fa-solid fa-magnifying-glass"></i></button>
+        <button class="icon-btn" data-theme-toggle aria-label="Toggle dark and light theme"><i class="fa-solid fa-circle-half-stroke"></i></button>
+        <a href="watchlist.html" class="btn-profile"><i class="fa-solid fa-user"></i> <span id="profile-nav-text">Profile</span></a>
+        <button class="icon-btn hamburger" aria-label="Menu"><i class="fa-solid fa-bars"></i></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <div id="detail-root" style="width:100%">
+      <section class="detail-hero">
+        <div class="hero-bg" id="detail-bg"></div>
+        <div class="hero-overlay"></div>
+        <div class="detail-grid" id="detail-grid"></div>
+      </section>
+      <div class="detail-body">
+        <div>
+          <section class="panel" id="review-panel" aria-label="Movie review"></section>
+          <section class="panel" id="story-panel"></section>
+          <section class="panel" id="cast-panel"></section>
+          <section class="panel" id="facts-panel"></section>
+        </div>
+        <aside>
+          <section class="panel" id="watch-panel"></section>
+        </aside>
+      </div>
+      <section class="section" id="similar-section"></section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="logo" aria-label="MOVIES WORLD home">
+          <span class="logo-mark"><i class="fa-solid fa-clapperboard"></i></span>
+          MOVIES<b>WORLD</b>
+        </a>
+        <p>Your destination for discovering great movies. Discover. Review. Watch.</p>
+        
+      </div>
+      <div class="footer-col">
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="movies.html">Movies</a></li>
+          <li><a href="reviews.html">Reviews</a></li>
+          <li><a href="genres.html">Genres</a></li>
+          <li><a href="movies.html?sort=rating">Top Rated</a></li>
+          <li><a href="movies.html?sort=newest">Latest</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Years</h4>
+        <ul>
+          <li><a href="movies.html?year=2026">Best of 2026</a></li>
+          <li><a href="movies.html?year=2025">Best of 2025</a></li>
+          <li><a href="movies.html?year=2024">Best of 2024</a></li>
+          <li><a href="movies.html?year=2020">Best of 2020</a></li>
+          <li><a href="movies.html?year=2010">Best of 2010</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="watchlist.html">Watchlist</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="privacy.html">Privacy Policy</a></li>
+          <li><a href="terms.html">Terms</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 MOVIES WORLD. All rights reserved.</span>
+      <span>All movie data courtesy of TMDB · This product uses the TMDB API but is not endorsed or certified by TMDB.</span>
+    </div>
+  </div>
+</footer>
+
+  <script type="text/javascript">
+    function changeLanguage(lang) {
+      let hostname = window.location.hostname;
+      document.cookie = "googtrans=/en/" + lang + "; path=/; domain=" + hostname;
+      document.cookie = "googtrans=/en/" + lang + "; path=/;";
+      location.reload();
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      const match = document.cookie.match(new RegExp('(^| )googtrans=([^;]+)'));
+      if (match) {
+        const currentLang = match[2].split('/')[2];
+        const select = document.getElementById('custom-translate-select');
+        if (select && currentLang) {
+          select.value = currentLang;
+        }
+      }
+    });
+  </script>
+
+  <div id="google_translate_element" style="display:none;"></div>
+  <script type="text/javascript">
+    function googleTranslateElementInit() {
+      new google.translate.TranslateElement({
+        pageLanguage: 'en',
+        includedLanguages: 'en,si,ta,hi,es,fr,de,zh-CN,ja,ar',
+        autoDisplay: false
+      }, 'google_translate_element');
+    }
+  </script>
+  <script type="text/javascript" src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/movie-details.js"></script>
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+    import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyCwrFXNjcaDyzcaz58Nbgqw4BSMapw63yw",
+      authDomain: "movies-world-9e4fd.firebaseapp.com",
+      projectId: "movies-world-9e4fd",
+      storageBucket: "movies-world-9e4fd.firebasestorage.app",
+      messagingSenderId: "937197990910",
+      appId: "1:937197990910:web:9eede9e6d915e4822046af",
+      measurementId: "G-8RYLEQ6JSL"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+
+    onAuthStateChanged(auth, (user) => {
+      const profileSpan = document.getElementById('profile-nav-text');
+      if (user) {
+        const nameToShow = user.displayName || user.email.split('@')[0];
+        if (profileSpan) profileSpan.innerText = nameToShow;
+      } else {
+        if (profileSpan) profileSpan.innerText = 'Profile';
+      }
+    });
+  </script>
+</body>
+</html>

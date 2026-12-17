@@ -1,1 +1,57 @@
-(async function(){const index=document.getElementById("genres-index"),detail=document.getElementById("genre-page");if(!index||!detail)return;const names={28:"Action",12:"Adventure",16:"Animation",35:"Comedy",80:"Crime",99:"Documentary",18:"Drama",10751:"Family",14:"Fantasy",36:"History",27:"Horror",10402:"Music",9648:"Mystery",10749:"Romance",878:"Science Fiction",10770:"TV Movie",53:"Thriller",10752:"War",37:"Western"};const id=new URLSearchParams(location.search).get("genre");if(!id){index.style.display="block";const grid=index.querySelector(".genre-grid");grid.innerHTML=Object.entries(names).map(([n,label])=>'<a class="genre-tile" href="genres.html?genre='+n+'">'+label+' <span style="float:right;color:var(--accent)">→</span></a>').join("");return;}detail.style.display="block";const title=names[id]||"Movies";document.title=title+" Movies | MOVIES WORLD";document.getElementById("genre-title").textContent=title;document.getElementById("genre-desc").textContent="Explore popular, highly rated and latest "+title.toLowerCase()+" movies.";for(const [target,sort] of [["g-popular","popularity.desc"],["g-top","vote_average.desc"],["g-latest","primary_release_date.desc"]]){try{const data=await MW_API.discover({with_genres:id,sort_by:sort,page:1,"vote_count.gte":sort==="vote_average.desc"?100:undefined});MW_UI.renderMovies(document.getElementById(target),(data.results||[]).slice(0,18));}catch(e){document.getElementById(target).innerHTML='<div class="state">'+MW_UI.escapeHTML(e.message)+'</div>';}}})();
+/* MOVIES WORLD - Genres index + genre page */
+"use strict";
+document.addEventListener("mw:ready", async () => {
+  const params = new URLSearchParams(location.search);
+  const genre = params.get("genre");
+  const indexWrap = document.getElementById("genres-index");
+  const genreWrap = document.getElementById("genre-page");
+  const ICONS = { Action: "fa-explosion", Adventure: "fa-mountain-sun", Animation: "fa-wand-magic-sparkles", Comedy: "fa-face-laugh", Crime: "fa-user-secret", Drama: "fa-masks-theater", Fantasy: "fa-dragon", Horror: "fa-skull", Mystery: "fa-magnifying-glass", Romance: "fa-heart", "Sci-Fi": "fa-rocket", Thriller: "fa-bolt", War: "fa-shield-halved", Western: "fa-hat-cowboy" };
+
+  let gs = [];
+  try {
+    gs = await MW_API.genres();
+  } catch (error) {
+    console.error("Genre list could not be loaded:", error);
+    const target = genre ? genreWrap : indexWrap;
+    if (target) {
+      target.style.display = "";
+      target.innerHTML = '<div class="empty-state"><i class="fa-solid fa-triangle-exclamation"></i><h3>Genres are temporarily unavailable</h3><p>Please check your connection and try again.</p><a class="btn btn-red" href="movies.html">Browse Movies</a></div>';
+    }
+    return;
+  }
+  const names = gs.map(g => g.name || g);
+
+  if (!genre) {
+    indexWrap.style.display = "";
+    const grid = indexWrap.querySelector(".genre-grid");
+    names.forEach(name => {
+      const a = document.createElement("a");
+      a.className = "genre-tile"; a.href = `genres.html?genre=${encodeURIComponent(name)}`;
+      const hue = (name.length * 47) % 360;
+      a.style.background = `linear-gradient(135deg,hsl(${hue} 55% 22%),hsl(${(hue + 60) % 360} 60% 12%))`;
+      a.innerHTML = `<i class="fa-solid ${ICONS[name] || "fa-film"} gt-icon"></i><div><h3>${esc(name)}</h3><p>Explore ${esc(name)} movies 2000–2026</p></div>`;
+      grid.appendChild(a);
+    });
+    return;
+  }
+
+  genreWrap.style.display = "";
+  const gname = names.find(n => n.toLowerCase() === genre.toLowerCase()) || genre;
+  document.getElementById("genre-title").textContent = gname + " Movies";
+  document.getElementById("genre-desc").textContent =
+    `The best ${gname.toLowerCase()} films from 2000 to 2026 — popular picks, top-rated classics and the latest releases.`;
+  document.title = `${gname} Movies (2000–2026) | MOVIES WORLD`;
+  document.getElementById("genre-icon").className = "fa-solid " + (ICONS[gname] || "fa-film");
+
+  async function section(id, title, opts) {
+    const box = document.getElementById(id);
+    skeletons(box, 6);
+    try {
+      const r = await MW_API.discover({ genre: gname, size: 12, ...opts });
+      renderGrid(box, r.results);
+    } catch (e) { box.innerHTML = `<p style="color:var(--text-2)">Unable to load movies right now. Please try again.</p>`; }
+  }
+  section("g-popular", "Popular", { sort: "popularity" });
+  section("g-top", "Highest Rated", { sort: "rating", minRating: 6 });
+  section("g-latest", "Latest", { sort: "newest" });
+});

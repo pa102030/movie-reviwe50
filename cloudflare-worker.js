@@ -26,14 +26,7 @@ export default {
     const allowed = env.ALLOWED_ORIGIN || "https://themoviesworld.com";
     const headers = cors(origin, allowed);
     if (request.method === "OPTIONS") return new Response(null, { status: 204, headers });
-    // Same-origin GET fetches commonly omit the Origin header. Permit those
-    // only when the browser explicitly identifies the request as same-origin.
-    const fetchSite = request.headers.get("Sec-Fetch-Site") || "";
-    const trustedOrigin = origin === allowed;
-    const trustedSameOrigin = !origin && fetchSite === "same-origin";
-    if (!trustedOrigin && !trustedSameOrigin) {
-      return Response.json({ error: "Origin not allowed" }, { status: 403, headers });
-    }
+    if (origin !== allowed) return Response.json({ error: "Origin not allowed" }, { status: 403, headers });
     if (request.method !== "GET") return Response.json({ error: "Method not allowed" }, { status: 405, headers });
     if (!env.TMDB_READ_TOKEN) return Response.json({ error: "TMDB proxy is not configured" }, { status: 503, headers });
 
