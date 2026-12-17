@@ -83,14 +83,30 @@ document.addEventListener("mw:ready", async () => {
     </div>`;
   document.querySelector(".detail-hero").insertAdjacentElement("afterend", playerPanel);
 
-  document.querySelector("[data-open-movie-player]")?.addEventListener("click", () => {
+  document.querySelector("[data-open-movie-player]")?.addEventListener("click", async () => {
     playerPanel.hidden = false;
     playerPanel.scrollIntoView({ behavior: "smooth", block: "center" });
+    // Enter browser full-screen directly from the user's Watch Now click.
+    try {
+      if (playerPanel.requestFullscreen) await playerPanel.requestFullscreen();
+      else playerPanel.classList.add("movie-player-fullscreen-fallback");
+    } catch (error) {
+      playerPanel.classList.add("movie-player-fullscreen-fallback");
+    }
   });
-  playerPanel.querySelector(".movie-player-close")?.addEventListener("click", () => {
+  playerPanel.querySelector(".movie-player-close")?.addEventListener("click", async () => {
     const frame = playerPanel.querySelector("iframe");
     if (frame) frame.src = "about:blank";
+    if (document.fullscreenElement === playerPanel && document.exitFullscreen) {
+      try { await document.exitFullscreen(); } catch (error) {}
+    }
+    playerPanel.classList.remove("movie-player-fullscreen-fallback");
     playerPanel.hidden = true;
+  });
+  document.addEventListener("fullscreenchange", () => {
+    if (document.fullscreenElement !== playerPanel) {
+      playerPanel.classList.remove("movie-player-fullscreen-fallback");
+    }
   });
   playerPanel.querySelector("[data-start-movie]")?.addEventListener("click", () => {
     const template = String(MOVIE_PLAYER_CONFIG.movieUrl || "").trim();
