@@ -209,8 +209,10 @@ const MW_API = (() => {
       const safeRegion = /^[A-Z]{2}$/.test(String(region || "")) ? region : MW_CONFIG.REGION;
       const r = data.results?.[safeRegion];
       if (!r) return [];
-      const map = (arr, type) => (arr || []).slice(0, 4).map(p => ({ name: p.provider_name, type, logo: img(p.logo_path, "w92"), link: r.link || null }));
-      return [...map(r.flatrate, "stream"), ...map(r.rent, "rent"), ...map(r.buy, "buy")];
+      const map = arr => (arr || []).slice(0, 4).map(p => ({ name: p.provider_name, type: "stream", logo: img(p.logo_path, "w92"), link: r.link || null }));
+      // Show only subscription, free, and ad-supported viewing options.
+      // Rental and purchase providers are intentionally excluded from MOVIES WORLD.
+      return [...map(r.flatrate), ...map(r.free), ...map(r.ads)];
     } catch (e) { return []; }
   }
 
