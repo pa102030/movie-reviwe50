@@ -62,7 +62,7 @@ document.addEventListener("mw:ready", async () => {
     // Add an authorized provider URL later. {tmdbId} is replaced automatically
     // with the TMDB ID of the movie currently open on this details page.
     // Example: movieUrl: "https://YOUR-VIDEO-PROVIDER.com/embed/movie/{tmdbId}"
-    movieUrl: ""
+    movieUrl: "https://vidlink.pro/embed/movie/{tmdbId}"
   };
   const playerPanel = document.createElement("section");
   playerPanel.className = "movie-player-panel";
