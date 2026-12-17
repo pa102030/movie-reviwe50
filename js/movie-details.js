@@ -59,8 +59,9 @@ document.addEventListener("mw:ready", async () => {
 
   /* ---------- embedded movie player (provider can be added later) ---------- */
   const MOVIE_PLAYER_CONFIG = {
-    // Add an authorized provider URL later, for example:
-    // movieUrl: "https://YOUR-VIDEO-PROVIDER.com/embed/movie/{tmdbId}"
+    // Add an authorized provider URL later. {tmdbId} is replaced automatically
+    // with the TMDB ID of the movie currently open on this details page.
+    // Example: movieUrl: "https://YOUR-VIDEO-PROVIDER.com/embed/movie/{tmdbId}"
     movieUrl: ""
   };
   const playerPanel = document.createElement("section");
@@ -114,7 +115,7 @@ document.addEventListener("mw:ready", async () => {
       toast("Movie provider is not connected yet. Add an authorized embed URL in MOVIE_PLAYER_CONFIG.", "fa-circle-info");
       return;
     }
-    const embedUrl = template.replace("{tmdbId}", encodeURIComponent(String(m.id)));
+    const embedUrl = template.replaceAll("{tmdbId}", encodeURIComponent(String(m.id)));
     let parsedUrl;
     try { parsedUrl = new URL(embedUrl); } catch (error) { parsedUrl = null; }
     if (!parsedUrl || parsedUrl.protocol !== "https:") {
