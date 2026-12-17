@@ -52,7 +52,7 @@ document.addEventListener("mw:ready", async () => {
         <button class="btn btn-red" data-trailer="${m.id}"><i class="fa-solid fa-play"></i> Watch Trailer</button>
         <button class="btn btn-glass ${inW ? "active" : ""}" data-watchlist="${m.id}"><i class="fa-solid fa-plus"></i> Add to Watchlist</button>
         <button class="btn btn-glass ${inF ? "active" : ""}" data-fav="${m.id}"><i class="fa-solid fa-heart"></i> Favorite</button>
-        <a class="btn btn-gold" href="#watch"><i class="fa-solid fa-ticket"></i> Watch / Rent / Buy</a>
+        <a class="btn btn-gold" href="#watch"><i class="fa-solid fa-play"></i> Watch Now</a>
       </div>
     </div>`;
   bindCardButtons(document.getElementById("detail-grid"));
@@ -134,13 +134,13 @@ document.addEventListener("mw:ready", async () => {
   const regionSelect = '<label class="watch-region-label" for="watch-region">Streaming country</label><select id="watch-region" class="watch-region-select">' +
     regionOptions.map(([code,label]) => '<option value="' + code + '"' + (code === savedRegion ? ' selected' : '') + '>' + label + '</option>').join("") +
     '</select><p class="story" id="watch-region-status" aria-live="polite">Showing services available in the selected country.</p>';
-  let watchList = (await MW_API.getWatchProviders(m.id, savedRegion)).map(w => typeof w === "string" ? { name: w, type: "rent" } : w);
+  let watchList = (await MW_API.getWatchProviders(m.id, savedRegion)).filter(w => w && w.type === "stream");
   watchHTML += regionSelect;
   if (watchList.length) {
     watchHTML += `<div class="watch-list">${watchList.map(w => `
       <div class="watch-item">
         <span class="wname"><span class="wlogo" style="background:${logoColor(w.name)}">${esc(w.name[0])}</span>${esc(w.name)}</span>
-        <button class="wbtn ${w.type === "stream" ? "stream" : "rentbuy"}" data-provider="${esc(w.name)}" data-movie="${esc(m.title)}">${w.type === "stream" ? "WATCH" : "RENT / BUY"}</button>
+        <button class="wbtn ${w.type === "stream" ? "stream" : "rentbuy"}" data-provider="${esc(w.name)}" data-movie="${esc(m.title)}">WATCH NOW</button>
       </div>`).join("")}</div>`;
   } else {
     watchHTML += `<p class="story" id="watch-empty">No providers are listed for this title in the selected country. Try another country or check the provider directly.</p>`;
@@ -158,9 +158,9 @@ document.addEventListener("mw:ready", async () => {
     if (listBox) listBox.remove();
     if (emptyBox) emptyBox.remove();
     try {
-      const providers = await MW_API.getWatchProviders(m.id, selectedRegion);
+      const providers = (await MW_API.getWatchProviders(m.id, selectedRegion)).filter(w => w && w.type === "stream");
       const markup = providers.length
-        ? '<div class="watch-list">' + providers.map(w => '<div class="watch-item"><span class="wname"><span class="wlogo" style="background:' + logoColor(w.name) + '">' + esc(w.name[0]) + '</span>' + esc(w.name) + '</span><button class="wbtn ' + (w.type === "stream" ? "stream" : "rentbuy") + '" data-provider="' + esc(w.name) + '" data-movie="' + esc(m.title) + '">' + (w.type === "stream" ? "WATCH" : "RENT / BUY") + '</button></div>').join("") + '</div>'
+        ? '<div class="watch-list">' + providers.map(w => '<div class="watch-item"><span class="wname"><span class="wlogo" style="background:' + logoColor(w.name) + '">' + esc(w.name[0]) + '</span>' + esc(w.name) + '</span><button class="wbtn ' + (w.type === "stream" ? "stream" : "rentbuy") + '" data-provider="' + esc(w.name) + '" data-movie="' + esc(m.title) + '">' + "WATCH NOW" + '</button></div>').join("") + '</div>'
         : '<p class="story" id="watch-empty">No providers are listed for this title in the selected country. Try another country or check the provider directly.</p>';
       if (status) status.insertAdjacentHTML("afterend", markup);
       const selectedCountry = regionOptions.find(x => x[0] === selectedRegion);
