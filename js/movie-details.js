@@ -86,19 +86,17 @@ document.addEventListener("mw:ready", async () => {
 
   document.querySelector("[data-open-movie-player]")?.addEventListener("click", async () => {
     playerPanel.hidden = false;
-    playerPanel.scrollIntoView({ behavior: "smooth", block: "center" });
-    // Enter browser full-screen directly from the user's Watch Now click.
-    try {
-      if (playerPanel.requestFullscreen) await playerPanel.requestFullscreen();
-      else playerPanel.classList.add("movie-player-fullscreen-fallback");
-      // Prefer portrait orientation on phones; browsers that do not support
-      // orientation locking simply keep the device's current orientation.
-      if (window.matchMedia("(max-width: 767px)").matches &&
-          screen.orientation && typeof screen.orientation.lock === "function") {
-        try { await screen.orientation.lock("portrait"); } catch (orientationError) {}
+    const isMobile = window.matchMedia("(max-width: 767px)").matches;
+    // On phones, keep the page in portrait and show a landscape 16:9 player
+    // inline, like a conventional mobile video player. Desktop uses fullscreen.
+    playerPanel.scrollIntoView({ behavior: "smooth", block: isMobile ? "start" : "center" });
+    if (!isMobile) {
+      try {
+        if (playerPanel.requestFullscreen) await playerPanel.requestFullscreen();
+        else playerPanel.classList.add("movie-player-fullscreen-fallback");
+      } catch (error) {
+        playerPanel.classList.add("movie-player-fullscreen-fallback");
       }
-    } catch (error) {
-      playerPanel.classList.add("movie-player-fullscreen-fallback");
     }
   });
   playerPanel.querySelector(".movie-player-close")?.addEventListener("click", async () => {
