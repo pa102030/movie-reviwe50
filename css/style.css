@@ -457,3 +457,22 @@ z-index: 1000;
 .watch-region-label{display:block;margin:14px 0 6px;color:var(--text-2);font-size:13px;font-weight:600}
 .watch-region-select{display:block;width:min(100%,320px);padding:11px 14px;border:1px solid var(--border);border-radius:10px;background:var(--surface);color:var(--text);font:inherit}
 .watch-region-select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+
+/* ---------- Embedded movie player ---------- */
+.movie-player-panel{width:min(1400px,100% - 48px);margin:24px auto 34px;padding:24px;background:var(--surface);border:1px solid var(--border);border-radius:20px;box-shadow:var(--shadow-sm)}
+.movie-player-panel[hidden]{display:none!important}
+.movie-player-heading{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:16px}
+.movie-player-heading h2{font-family:var(--font-head);font-size:20px;font-weight:800}
+.movie-player-heading h2 i{color:var(--accent-2);margin-right:8px}
+.movie-player-heading p{color:var(--text-3);font-size:13px;margin-top:3px}
+.movie-player-close{width:38px;height:38px;border-radius:10px;background:var(--surface-2);color:var(--text-2);font-size:17px}
+.movie-player-close:hover{background:var(--accent);color:#fff}
+.movie-player-stage{position:relative;width:100%;aspect-ratio:16/9;min-height:220px;max-height: min(78vh,760px);background:#050608;border:1px solid rgba(255,255,255,.1);border-radius:14px;overflow:hidden;display:grid;place-items:center}
+.movie-player-placeholder{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:20px;text-align:center;color:#fff}
+.movie-player-icon{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:var(--accent);font-size:22px;box-shadow:0 8px 28px rgba(229,9,20,.3)}
+.movie-player-placeholder strong{font-family:var(--font-head);font-size:18px}
+.movie-player-hint{font-size:13px;color:#9aa7b8}
+.movie-player-start{margin-top:8px}
+.movie-player-iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}
+@media(max-width:560px){.movie-player-panel{width:calc(100% - 28px);padding:14px;border-radius:15px}.movie-player-stage{min-height:190px}.movie-player-heading h2{font-size:17px}}
