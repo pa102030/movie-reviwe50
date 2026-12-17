@@ -52,10 +52,70 @@ document.addEventListener("mw:ready", async () => {
         <button class="btn btn-red" data-trailer="${m.id}"><i class="fa-solid fa-play"></i> Watch Trailer</button>
         <button class="btn btn-glass ${inW ? "active" : ""}" data-watchlist="${m.id}"><i class="fa-solid fa-plus"></i> Add to Watchlist</button>
         <button class="btn btn-glass ${inF ? "active" : ""}" data-fav="${m.id}"><i class="fa-solid fa-heart"></i> Favorite</button>
-        <a class="btn btn-gold" href="#watch"><i class="fa-solid fa-play"></i> Watch Now</a>
+        <button class="btn btn-gold" type="button" data-open-movie-player><i class="fa-solid fa-play"></i> Watch Now</button>
       </div>
     </div>`;
   bindCardButtons(document.getElementById("detail-grid"));
+
+  /* ---------- embedded movie player (provider can be added later) ---------- */
+  const MOVIE_PLAYER_CONFIG = {
+    // Add an authorized provider URL later, for example:
+    // movieUrl: "https://YOUR-VIDEO-PROVIDER.com/embed/movie/{tmdbId}"
+    movieUrl: ""
+  };
+  const playerPanel = document.createElement("section");
+  playerPanel.className = "movie-player-panel";
+  playerPanel.id = "movie-player-panel";
+  playerPanel.hidden = true;
+  playerPanel.innerHTML = `
+    <div class="movie-player-heading">
+      <div><h2><i class="fa-solid fa-circle-play"></i> Watch ${esc(m.title)}</h2>
+      <p>Movie player</p></div>
+      <button class="movie-player-close" type="button" aria-label="Close player"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="movie-player-stage" id="movie-player-stage">
+      <div class="movie-player-placeholder">
+        <span class="movie-player-icon"><i class="fa-solid fa-play"></i></span>
+        <strong>Ready to play</strong>
+        <span class="movie-player-hint">Press play to load the movie stream.</span>
+        <button class="btn btn-red movie-player-start" type="button" data-start-movie><i class="fa-solid fa-play"></i> PLAY MOVIE</button>
+      </div>
+    </div>`;
+  document.querySelector(".detail-hero").insertAdjacentElement("afterend", playerPanel);
+
+  document.querySelector("[data-open-movie-player]")?.addEventListener("click", () => {
+    playerPanel.hidden = false;
+    playerPanel.scrollIntoView({ behavior: "smooth", block: "center" });
+  });
+  playerPanel.querySelector(".movie-player-close")?.addEventListener("click", () => {
+    const frame = playerPanel.querySelector("iframe");
+    if (frame) frame.src = "about:blank";
+    playerPanel.hidden = true;
+  });
+  playerPanel.querySelector("[data-start-movie]")?.addEventListener("click", () => {
+    const template = String(MOVIE_PLAYER_CONFIG.movieUrl || "").trim();
+    if (!template) {
+      toast("Movie provider is not connected yet. Add an authorized embed URL in MOVIE_PLAYER_CONFIG.", "fa-circle-info");
+      return;
+    }
+    const embedUrl = template.replace("{tmdbId}", encodeURIComponent(String(m.id)));
+    let parsedUrl;
+    try { parsedUrl = new URL(embedUrl); } catch (error) { parsedUrl = null; }
+    if (!parsedUrl || parsedUrl.protocol !== "https:") {
+      toast("The movie provider URL must be a valid HTTPS embed URL.", "fa-circle-exclamation");
+      return;
+    }
+    const stage = playerPanel.querySelector("#movie-player-stage");
+    stage.innerHTML = "";
+    const frame = document.createElement("iframe");
+    frame.className = "movie-player-iframe";
+    frame.src = parsedUrl.href;
+    frame.title = "Watch " + m.title;
+    frame.allow = "autoplay; fullscreen; encrypted-media; picture-in-picture";
+    frame.allowFullscreen = true;
+    frame.referrerPolicy = "strict-origin-when-cross-origin";
+    stage.appendChild(frame);
+  });
 
   /* ---------- review score ---------- */
   const scorePanel = document.getElementById("review-panel");
