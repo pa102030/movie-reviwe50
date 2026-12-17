@@ -1,1 +1,1 @@
-window.MW_CONFIG=Object.freeze({API_BASE:"/3",IMAGE_BASE:"https://image.tmdb.org/t/p/",POSTER_SIZE:"w500",BACKDROP_SIZE:"w1280",PAGE_SIZE:20,YEARS:{min:2000,max:2026}});
+window.MW_CONFIG=Object.freeze({API_BASE:"https://movies-world-tmdb.nimsara-pasindu-2007.workers.dev/3",IMAGE_BASE:"https://image.tmdb.org/t/p/",POSTER_SIZE:"w500",BACKDROP_SIZE:"w1280",PAGE_SIZE:20,YEARS:{min:2000,max:2026}});
