@@ -91,6 +91,12 @@ document.addEventListener("mw:ready", async () => {
     try {
       if (playerPanel.requestFullscreen) await playerPanel.requestFullscreen();
       else playerPanel.classList.add("movie-player-fullscreen-fallback");
+      // Prefer portrait orientation on phones; browsers that do not support
+      // orientation locking simply keep the device's current orientation.
+      if (window.matchMedia("(max-width: 767px)").matches &&
+          screen.orientation && typeof screen.orientation.lock === "function") {
+        try { await screen.orientation.lock("portrait"); } catch (orientationError) {}
+      }
     } catch (error) {
       playerPanel.classList.add("movie-player-fullscreen-fallback");
     }
