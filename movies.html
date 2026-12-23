@@ -144,7 +144,13 @@
     </section>
   </main>
 
-  <footer class="site-footer">
+  
+  <!-- Adsterra native banner -->
+  <div class="adsterra-native-slot" style="width:100%;max-width:100%;margin:24px auto;text-align:center;overflow:hidden;">
+    <script async fetchpriority="high" data-cfasync="false" src="https://bancadeltempoidea.org/21/d4a778d42328f1868b48fbf3d0487f9b"></script>
+    <div id="container-d4a778d42328f1868b48fbf3d0487f9b"></div>
+  </div>
+<footer class="site-footer">
   <div class="footer-inner">
     <div class="footer-grid">
       <div class="footer-brand">
@@ -246,4 +252,22 @@
       measurementId: "G-8RYLEQ6JSL"
     };
 
-    const app = initializeApp(
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+
+    onAuthStateChanged(auth, (user) => {
+      const profileSpan = document.getElementById('profile-nav-text');
+      if (user) {
+        const nameToShow = user.displayName || (user.email ? user.email.split('@')[0] : 'Account');
+        if (profileSpan) profileSpan.innerText = nameToShow;
+      } else if (profileSpan) {
+        profileSpan.innerText = 'Profile';
+      }
+    });
+  </script>
+
+  <!-- Adsterra site-wide ad scripts -->
+  <script data-cfasync="false" src="https://bancadeltempoidea.org/14/03f4beaa75347e841db06139d99b4273"></script>
+  <script data-cfasync="false" src="https://aarems.org/1/95ba022c03c250441847620b5c682b46"></script>
+</body>
+</html>
